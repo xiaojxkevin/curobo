@@ -60,6 +60,33 @@ to this URDF and do not add collision geometry. The model does not describe a
 second arm or a world scene. Self-collision checking is controlled by the solver
 configuration; the presence of spheres in this YAML does not enable it by itself.
 
+## Dynamics variants
+
+| URDF | Payload |
+| --- | --- |
+| [Piper-X with teach pendant](urdf/piper_x_with_teach_pendant.urdf) | Fixed flange and teach pendant assembly |
+| [Piper-X with gripper](urdf/piper_x_with_gripper.urdf) | Official flange adapter, gripper body, and coupled fingers |
+| [Piper-X with gripper and D435](urdf/piper_x_with_gripper_d435.urdf) | Official gripper assembly and a 72 g wrist camera |
+
+These variants use the official arm at `680fa92`, including the original
+35 mm J6 offset and nominal J2/J3 limits. Visual meshes use the local
+`meshes/` directory and MuJoCo can open the URDFs directly.
+The D435 uses a box for the visible housing. Its pose relative to `link6`
+and nominal inertia come from the station's `piper_ros` file
+`piper_x_description_d435.urdf`. That reference assigns zero mass to the
+mounting bracket.
+
+The gripper variants set MuJoCo compiler floors for the massless width
+reference body. MuJoCo 3.8.1 imports the finger joints as separate degrees
+of freedom. The LeRobot Pinocchio adapter applies the URDF's mimic ratios
+when computing gravity and inverse dynamics.
+
+The teach pendant variant uses the 0.50 kg assembly from the AgileX simulation model.
+Its inertial properties combine the base and both sliding links at zero travel,
+expressed in `link6` using the Piper-X mounting rotation. The product manual lists
+550 g for the pendant body. The supplied STL provides the visual geometry.
+[AgileX pendant Xacro](https://github.com/agilexrobotics/agx_arm_sim/blob/master/agx_arm_description/urdf/teach_pendant.urdf.xacro)
+
 ## Validation scope
 
 The original 352-sphere model was validated with the deployment client and RTX 3090:
