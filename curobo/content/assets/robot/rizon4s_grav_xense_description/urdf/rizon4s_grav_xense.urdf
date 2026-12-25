@@ -1,0 +1,192 @@
+<?xml version="1.0"?>
+<robot name="rizon4s_grav_xense">
+  <!-- Flexiv arm and GRAV kinematics, modified for the USD joint frames, grasp TCP and Xense mount. See NOTICE.txt. -->
+  <link name="rizon4s_base_link" />
+  <link name="rizon4s_link1" />
+  <joint name="rizon4s_joint1" type="revolute">
+    <parent link="rizon4s_base_link" />
+    <child link="rizon4s_link1" />
+    <origin xyz="0 0 0.155000001192" rpy="0 0 3.14159265359" />
+    <axis xyz="0 0 1" />
+    <limit effort="123" lower="-2.8798" upper="2.8798" velocity="2.0944" />
+  </joint>
+  <link name="rizon4s_link2" />
+  <joint name="rizon4s_joint2" type="revolute">
+    <parent link="rizon4s_link1" />
+    <child link="rizon4s_link2" />
+    <origin xyz="0.000646028027404 0.0303523764014 0.210012972355" rpy="0.000427180634437 -0.00237969880797 -1.01656036343e-06" />
+    <axis xyz="0 1 0" />
+    <limit effort="123" lower="-2.3562" upper="2.3562" velocity="2.0944" />
+  </joint>
+  <link name="rizon4s_link3" />
+  <joint name="rizon4s_joint3" type="revolute">
+    <parent link="rizon4s_link2" />
+    <child link="rizon4s_link3" />
+    <origin xyz="0.000268812582362 0.0351194217801 0.204999223351" rpy="-0.000582519735685 -5.40903161617e-06 -0.00928530919524" />
+    <axis xyz="0 0 1" />
+    <limit effort="64" lower="-3.0543" upper="3.0543" velocity="2.4435" />
+  </joint>
+  <link name="rizon4s_link4" />
+  <joint name="rizon4s_joint4" type="revolute">
+    <parent link="rizon4s_link3" />
+    <child link="rizon4s_link4" />
+    <origin xyz="-0.0196435991675 -0.0302403047681 0.189983084798" rpy="-0.000559407831457 -0.00248174293805 -3.14159126528" />
+    <axis xyz="0 1 0" />
+    <limit effort="64" lower="-1.9548" upper="2.7751" velocity="2.4435" />
+  </joint>
+  <link name="rizon4s_link5" />
+  <joint name="rizon4s_joint5" type="revolute">
+    <parent link="rizon4s_link4" />
+    <child link="rizon4s_link5" />
+    <origin xyz="-0.0201087202877 0.0248514804989 0.19488593936" rpy="-0.000762082766802 1.18423709705e-06 -3.14003870704" />
+    <axis xyz="0 0 1" />
+    <limit effort="39" lower="-3.0543" upper="3.0543" velocity="4.8869" />
+  </joint>
+  <link name="rizon4s_link6" />
+  <joint name="rizon4s_joint6" type="revolute">
+    <parent link="rizon4s_link5" />
+    <child link="rizon4s_link6" />
+    <origin xyz="0.000163714867085 0.0302396100014 0.190019235015" rpy="0.000636225309178 -0.00133186816272 -8.47368078293e-07" />
+    <axis xyz="0 1 0" />
+    <limit effort="39" lower="-1.4835" upper="4.6251" velocity="4.8869" />
+  </joint>
+  <link name="rizon4s_link7" />
+  <joint name="rizon4s_joint7" type="revolute">
+    <parent link="rizon4s_link6" />
+    <child link="rizon4s_link7" />
+    <origin xyz="-0.0149999996647 0.0730037167668 0.109783940017" rpy="-6.75421780254e-05 -1.57079632679 0" />
+    <axis xyz="0 0 1" />
+    <limit effort="39" lower="-3.0543" upper="3.0543" velocity="4.8869" />
+  </joint>
+  <link name="grasp_tcp" />
+  <joint name="grasp_tcp_fixed" type="fixed">
+    <parent link="rizon4s_link7" />
+    <child link="grasp_tcp" />
+    <origin xyz="0 0 0.325898381" rpy="0 0 3.14159265359" />
+  </joint>
+  <joint name="rizon4s_link7_to_flange" type="fixed">
+    <parent link="rizon4s_link7" />
+    <child link="rizon4s_flange" />
+    <origin rpy="0.0 0.0 3.141592653589793" xyz="0.0 0.0 0.124" />
+  </joint>
+  <link name="rizon4s_flange" />
+  <link name="flange" />
+  <link name="grav_base_link" />
+  <link name="left_outer_bar" />
+  <link name="left_inner_bar" />
+  <link name="left_finger_mount" />
+  <link name="right_outer_bar" />
+  <link name="right_inner_bar" />
+  <link name="right_finger_mount" />
+  <joint name="left_outer_knuckle_joint" type="revolute">
+    <origin rpy="0 0 0" xyz="0 -0.0325 0.0825" />
+    <parent link="grav_base_link" />
+    <child link="left_outer_bar" />
+    <axis xyz="1 0 0" />
+    <limit effort="2.0" lower="-0.155" upper="0.7854" velocity="2.0" />
+    <dynamics damping="0.01" friction="0" />
+  </joint>
+  <joint name="left_inner_knuckle_joint" type="revolute">
+    <origin rpy="0 0 0" xyz="0 -0.0165 0.0995" />
+    <parent link="grav_base_link" />
+    <child link="left_inner_bar" />
+    <axis xyz="1 0 0" />
+    <limit effort="2.0" lower="-0.155" upper="0.7854" velocity="2.0" />
+    <mimic joint="left_outer_knuckle_joint" multiplier="1" offset="0" />
+    <dynamics damping="0.01" friction="0" />
+  </joint>
+  <joint name="left_inner_finger_joint" type="revolute">
+    <origin rpy="0 0 0" xyz="0 0 0.058" />
+    <parent link="left_outer_bar" />
+    <child link="left_finger_mount" />
+    <axis xyz="1 0 0" />
+    <limit effort="2.0" lower="-0.7854" upper="0.155" velocity="2.0" />
+    <mimic joint="left_outer_knuckle_joint" multiplier="-1" offset="0" />
+    <dynamics damping="0.01" friction="0" />
+  </joint>
+  <joint name="right_outer_knuckle_joint" type="revolute">
+    <origin rpy="0 0 3.141592653589793" xyz="0 0.0325 0.0825" />
+    <parent link="grav_base_link" />
+    <child link="right_outer_bar" />
+    <axis xyz="1 0 0" />
+    <limit effort="2.0" lower="-0.155" upper="0.7854" velocity="2.0" />
+    <mimic joint="left_outer_knuckle_joint" multiplier="1" offset="0" />
+    <dynamics damping="0.01" friction="0" />
+  </joint>
+  <joint name="right_inner_knuckle_joint" type="revolute">
+    <origin rpy="0 0 3.141592653589793" xyz="0 0.0165 0.0995" />
+    <parent link="grav_base_link" />
+    <child link="right_inner_bar" />
+    <axis xyz="1 0 0" />
+    <limit effort="2.0" lower="-0.155" upper="0.7854" velocity="2.0" />
+    <mimic joint="left_outer_knuckle_joint" multiplier="1" offset="0" />
+    <dynamics damping="0.01" friction="0" />
+  </joint>
+  <joint name="right_inner_finger_joint" type="revolute">
+    <origin rpy="0 0 0" xyz="0 0 0.058" />
+    <parent link="right_outer_bar" />
+    <child link="right_finger_mount" />
+    <axis xyz="1 0 0" />
+    <limit effort="2.0" lower="-0.7854" upper="0.155" velocity="2.0" />
+    <mimic joint="left_outer_knuckle_joint" multiplier="-1" offset="0" />
+    <dynamics damping="0.01" friction="0" />
+  </joint>
+  <joint name="gripper_base_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0 0 0" />
+    <parent link="flange" />
+    <child link="grav_base_link" />
+  </joint>
+  <joint name="rizon4s_grav_mount_joint" type="fixed">
+    <parent link="rizon4s_flange" />
+    <child link="flange" />
+    <origin rpy="0 0 0" xyz="0 0 0" />
+  </joint>
+  <link name="left_ws_adapter" />
+  <joint name="left_adapter_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 1.57079632679" />
+    <parent link="left_finger_mount" />
+    <child link="left_ws_adapter" />
+  </joint>
+  <link name="left_ws_housing" />
+  <joint name="left_ws_joint" type="fixed">
+    <origin xyz="0.00037277278172 0 0.0347803627902" rpy="1.57079632679 -1.53837513955 3.14159265359" />
+    <parent link="left_ws_adapter" />
+    <child link="left_ws_housing" />
+  </joint>
+  <link name="left_ws_gel" />
+  <joint name="left_gel_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="left_ws_housing" />
+    <child link="left_ws_gel" />
+  </joint>
+  <link name="left_tactile_surface" />
+  <joint name="left_tactile_surface_joint" type="fixed">
+    <origin xyz="0.028776923297 0.0220147018132 1.11093373721e-15" rpy="-1.57079632679 0 0" />
+    <parent link="left_ws_gel" />
+    <child link="left_tactile_surface" />
+  </joint>
+  <link name="right_ws_adapter" />
+  <joint name="right_adapter_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 1.57079632679" />
+    <parent link="right_finger_mount" />
+    <child link="right_ws_adapter" />
+  </joint>
+  <link name="right_ws_housing" />
+  <joint name="right_ws_joint" type="fixed">
+    <origin xyz="0.00037277278172 0 0.0347803627902" rpy="1.57079632679 -1.53837513955 3.14159265359" />
+    <parent link="right_ws_adapter" />
+    <child link="right_ws_housing" />
+  </joint>
+  <link name="right_ws_gel" />
+  <joint name="right_gel_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="right_ws_housing" />
+    <child link="right_ws_gel" />
+  </joint>
+  <link name="right_tactile_surface" />
+  <joint name="right_tactile_surface_joint" type="fixed">
+    <origin xyz="0.028776923297 0.0220147018132 1.11093373721e-15" rpy="-1.57079632679 0 0" />
+    <parent link="right_ws_gel" />
+    <child link="right_tactile_surface" />
+  </joint>
+</robot>

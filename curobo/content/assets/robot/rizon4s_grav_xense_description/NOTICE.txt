@@ -1,0 +1,5 @@
+Flexiv arm and Grav geometry/nominal kinematics retain their Apache-2.0 licenses.
+The WS CAD was supplied in the user workspace; no new redistribution license is asserted.
+Adapter geometry is the user-approved v5_gap_fill, used without geometric redesign.
+OpenUSD shader definitions in source/OpenUSD retain the accompanying upstream license and are used only by the compliance checker.
+Prior local GS Mini assembly contributes the reusable arm/gripper template; no GS Mini visual/collision meshes are in the new runtime asset.
